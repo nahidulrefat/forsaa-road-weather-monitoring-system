@@ -1,0 +1,95 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-destructive: var(--destructive);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+}
+
+:root {
+  --bg:           #080c10;
+  --bg2:          #0d1219;
+  --bg3:          #111820;
+  --border:       #1e2d3d;
+  --border2:      #243447;
+  --cyan:         #00e5ff;
+  --cyan-dim:     rgba(0,229,255,0.08);
+  --amber:        #ffb300;
+  --amber-dim:    rgba(255,179,0,0.08);
+  --red:          #ff3b3b;
+  --red-dim:      rgba(255,59,59,0.08);
+  --green:        #00e676;
+  --green-dim:    rgba(0,230,118,0.08);
+  --yellow:       #ffd600;
+  --text:         #c8d8e8;
+  --text-dim:     #4a6278;
+  --text-bright:  #e8f4ff;
+  --text-muted:   #4a6278;
+  --background:   #080c10;
+  --foreground:   #c8d8e8;
+  --card:         #0d1219;
+  --card-foreground: #c8d8e8;
+  --primary:      #00e5ff;
+  --primary-foreground: #080c10;
+  --muted:        #111820;
+  --muted-foreground: #4a6278;
+  --destructive:  #ff3b3b;
+  --ring:         #1e2d3d;
+  --input:        #1e2d3d;
+}
+
+* { box-sizing: border-box; }
+
+html { color-scheme: dark; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Space Mono', 'Courier New', monospace;
+  font-size: 12px;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Subtle scanline effect */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.06) 2px,
+    rgba(0,0,0,0.06) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border2); }
+::-webkit-scrollbar-thumb:hover { background: var(--text-dim); }
+
+/* Font imports via next/font handled in layout.tsx */
+@font-face {
+  font-family: 'Space Mono';
+  font-style: normal;
+}
