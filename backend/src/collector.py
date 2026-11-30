@@ -98,10 +98,14 @@ class DataCollector:
             logger.info(f"Collected data from {len(readings)} stations")
             
             # Store in database if available
+            self.reading_ids = {}
+
             if self.db:
                 for reading in readings:
-                    self.db.insert_reading(reading)
-            
+                    reading_id = self.db.insert_reading(reading)
+                    if reading_id:
+                        self.reading_ids[reading.station_id] = reading_id
+
             return readings
         except Exception as e:
             logger.error(f"Failed to collect weather data: {e}")
@@ -129,7 +133,11 @@ class DataCollector:
             # Store in database if available
             if self.db:
                 for rec in recommendations:
-                    self.db.insert_recommendation(rec)
+                    reading_id = self.reading_ids.get(rec.station_id)
+                    if reading_id:
+                        self.db.insert_recommendation(rec, reading_id)
+                    else:
+                        logger.warning(f"No saved reading for station {rec.station_id}")
             
             # Log any urgent recommendations
             urgent = [r for r in recommendations if r.urgency.value >= 4]
