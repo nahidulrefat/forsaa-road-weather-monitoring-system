@@ -1,4 +1,4 @@
-**# Forssa Road Weather Monitoring System**
+# Forssa Road Weather Monitoring System
 
 
 
@@ -6,7 +6,7 @@ A road weather monitoring and decision-support system for optimized winter road 
 
 
 
-**## 1. Project Overview**
+## 1. Project Overview
 
 
 
@@ -22,7 +22,7 @@ The primary objective is to investigate how real-time environmental monitoring a
 
 
 
-**## 2. Project Objectives**
+## 2. Project Objectives
 
 
 
@@ -42,7 +42,7 @@ The primary objective is to investigate how real-time environmental monitoring a
 
 
 
-**## 3. Key Features**
+## 3. Key Features
 
 
 
@@ -58,7 +58,7 @@ The primary objective is to investigate how real-time environmental monitoring a
 
 
 
-**### Treatment Decision Engine**
+### Treatment Decision Engine
 
 
 
@@ -116,7 +116,7 @@ An URGENT recommendation does not necessarily indicate a sub-zero road surface t
 
 
 
-**### Weather Forecast Integration**
+### Weather Forecast Integration
 
 
 
@@ -128,7 +128,7 @@ An URGENT recommendation does not necessarily indicate a sub-zero road surface t
 
 
 
-**### Interactive Dashboard**
+### Interactive Dashboard
 
 
 
@@ -150,7 +150,7 @@ An URGENT recommendation does not necessarily indicate a sub-zero road surface t
 
 
 
-**### Database and Traceability**
+### Database and Traceability
 
 
 
@@ -162,7 +162,7 @@ Treatment recommendations are associated with their corresponding stored weather
 
 
 
-**## 4. System Architecture**
+## 4. System Architecture
 
 
 
@@ -200,7 +200,7 @@ flowchart TD
 
 
 
-**## 5. Technology Stack**
+## 5. Technology Stack
 
 
 
@@ -242,7 +242,7 @@ flowchart TD
 
 
 
-**## 6. Repository Structure**
+## 6. Repository Structure
 
 
 
@@ -328,11 +328,11 @@ forsaa-road-weather-monitoring-system/
 
 
 
-**## 7. Installation and Configuration**
+## 7. Installation and Configuration
 
 
 
-**### Prerequisites**
+### Prerequisites
 
 
 
@@ -354,7 +354,7 @@ forsaa-road-weather-monitoring-system/
 
 
 
-**### Step 1: Clone the Repository**
+### Step 1: Clone the Repository
 
 
 
@@ -370,7 +370,7 @@ cd forsaa-road-weather-monitoring-system
 
 
 
-**### Step 2: Configure the Backend**
+### Step 2: Configure the Backend
 
 
 
@@ -474,7 +474,7 @@ http://localhost:8000/docs
 
 
 
-**### Step 3: Configure the Frontend**
+### Step 3: Configure the Frontend
 
 
 
@@ -582,7 +582,7 @@ http://127.0.0.1:3000
 
 
 
-**### Step 4: Authentication**
+### Step 4: Authentication
 
 
 
@@ -606,7 +606,7 @@ Use the corresponding password configured in the local `.env.local` file.
 
 
 
-**## 8. Functional Validation**
+## 8. Functional Validation
 
 
 
@@ -618,7 +618,7 @@ The validation focused on automated data collection, treatment recommendation ge
 
 
 
-**### Validation Summary**
+### Validation Summary
 
 
 
@@ -646,7 +646,7 @@ The validation focused on automated data collection, treatment recommendation ge
 
 
 
-**### Treatment Recommendation Distribution**
+### Treatment Recommendation Distribution
 
 
 
@@ -674,7 +674,7 @@ The validation demonstrated the prototype's ability to collect weather observati
 
 
 
-**### Decision Traceability**
+### Decision Traceability
 
 
 
@@ -710,7 +710,7 @@ The recommendation represents the algorithm's assessment and does not independen
 
 
 
-**### Validation Dataset**
+### Validation Dataset
 
 
 
@@ -762,7 +762,7 @@ The dataset supports verification and reproducibility of the reported functional
 
 
 
-**## 9. Database Verification**
+## 9. Database Verification
 
 
 
@@ -806,7 +806,7 @@ These commands query the current database. The committed validation CSV represen
 
 
 
-**## 10. Environmental and Practical Relevance**
+## 10. Environmental and Practical Relevance
 
 
 
@@ -838,7 +838,7 @@ Actual reductions in salt consumption, environmental impact and maintenance expe
 
 
 
-**## 11. Limitations**
+## 11. Limitations
 
 
 
@@ -870,7 +870,7 @@ The system is not intended to replace professional winter maintenance decisions 
 
 
 
-**## 12. Security and Configuration**
+## 12. Security and Configuration
 
 
 
@@ -886,7 +886,7 @@ Sensitive configuration files must remain excluded from version control.
 
 
 
-**## 13. Future Development**
+## 13. Future Development
 
 
 
@@ -910,11 +910,11 @@ Potential areas for further development include:
 
 
 
-**## 14. Data Sources**
+## 14. Data Sources
 
 
 
-**### Fintraffic Digitraffic**
+### Fintraffic Digitraffic
 
 
 
@@ -926,7 +926,7 @@ https://www.digitraffic.fi/en/road-traffic/
 
 
 
-**### Finnish Meteorological Institute**
+### Finnish Meteorological Institute
 
 
 
@@ -938,7 +938,7 @@ https://en.ilmatieteenlaitos.fi/open-data
 
 
 
-**## 15. Academic Context**
+## 15. Academic Context
 
 
 
@@ -962,7 +962,7 @@ https://en.ilmatieteenlaitos.fi/open-data
 
 
 
-**## 16. Project Status**
+## 16. Project Status
 
 
 

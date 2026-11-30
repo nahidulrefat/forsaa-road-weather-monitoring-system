@@ -1,36 +1,168 @@
-# Local setup (Windows 11)
+# Installation and User Guide — Windows 11
 
-Install Docker Desktop with WSL 2, Git and Node.js LTS (at least 20.9 for Next.js 16). Start Docker Desktop. Open PowerShell in the extracted repository folder.
+## 1. Prerequisites
 
-## Backend
-```powershell
+Install the following software:
+
+- Git for Windows
+- Docker Desktop with WSL 2 support
+- Node.js compatible with Next.js 16
+- A modern web browser
+
+The local functional test used Node.js 24.15.0 and npm 11.12.1.
+
+An active internet connection is required to retrieve weather observations and forecasts.
+
+## 2. Obtain the Source Code
+
+Open Git Bash and execute:
+
+```bash
+git clone https://github.com/nahidulrefat/forsaa-road-weather-monitoring-system.git
+cd forsaa-road-weather-monitoring-system
+```
+
+Repository access is required if the repository is private.
+
+## 3. Configure the Backend
+
+Start Docker Desktop.
+
+From the project directory:
+
+```bash
 cd backend
-Copy-Item .env.example .env
+cp .env.example .env
 notepad .env
 ```
-Replace DB_PASSWORD with a new strong local password (use letters and numbers to avoid connection-string escaping issues). Save. Do not commit .env.
-```powershell
-docker compose up --build -d db api collector
-docker compose ps
-docker compose logs --tail 80 api collector
-```
-Open http://localhost:8000/health and http://localhost:8000/docs. The collector needs internet access. Check logs for successful inserts; a health response alone is not validation.
 
-## Frontend
-Open a second PowerShell in the repository folder.
-```powershell
+Configure a strong local database password and save the file.
+
+## 4. Start the Backend
+
+```bash
+docker compose up --build -d db api collector
+```
+
+Verify the running services:
+
+```bash
+docker compose ps
+```
+
+Check the backend health endpoint:
+
+http://localhost:8000/health
+
+Access the interactive API documentation:
+
+http://localhost:8000/docs
+
+Inspect data collection logs:
+
+```bash
+docker compose logs --tail=40 collector
+```
+
+## 5. Configure the Frontend
+
+Open a second Git Bash terminal in the project directory.
+
+```bash
 cd frontend
-Copy-Item .env.example .env.local
+npm ci
+cp .env.example .env.local
 notepad .env.local
 ```
-Set JWT_SECRET to a new random value of at least 32 characters and DEMO_ADMIN_PASSWORD to a new strong password. Leave other demo passwords empty to disable those accounts. Keep the local API and WebSocket URLs. Save.
-```powershell
-npm.cmd ci
-npm.cmd run dev -- --hostname 127.0.0.1
+
+Use the following local configuration:
+
+```env
+NEXT_PUBLIC_API_URL=http://localhost:8000/api
+NEXT_PUBLIC_WS_URL=ws://localhost:8000
+JWT_SECRET=
+DEMO_ADMIN_PASSWORD=
+DEMO_OPERATOR_PASSWORD=
+DEMO_VIEWER_PASSWORD=
 ```
-Open http://localhost:3000/login and sign in with admin@example.invalid and your new local password. If the dashboard does not load, inspect browser and backend logs. Do not use real production credentials.
 
-## Stop
-Ctrl+C in the frontend terminal; from backend run `docker compose stop`. Do not run `docker compose down -v` because it deletes the local database volume.
+Generate a random JWT secret:
 
-These instructions are based on the recovered code and have not been integration-tested. Record actual versions, errors, timestamps and outputs during testing. New data is not original April data.
+```bash
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+```
+
+Copy the generated value into JWT_SECRET.
+
+Set a strong local password for DEMO_ADMIN_PASSWORD.
+
+Leave unused demo account passwords empty.
+
+Save the environment configuration.
+
+## 6. Start the Frontend
+
+```bash
+npm run dev -- --hostname 127.0.0.1
+```
+
+Open:
+
+http://127.0.0.1:3000/login
+
+Sign in using:
+
+- Email: admin@example.invalid
+- Password: The locally configured DEMO_ADMIN_PASSWORD
+
+## 7. Using the Dashboard
+
+The Live tab displays current road weather observations and treatment recommendations.
+
+The History tab displays available historical temperature trends and recommendation statistics.
+
+Historical charts depend on the amount of data collected in the local database.
+
+## 8. Verify Database Collection
+
+From the backend directory:
+
+```bash
+docker compose exec db psql -U postgres -d road_weather -c "SELECT COUNT(*) FROM weather_readings;"
+```
+
+Check linked treatment recommendations:
+
+```bash
+docker compose exec db psql -U postgres -d road_weather -c "SELECT COUNT(*) FROM treatment_recommendations WHERE weather_reading_id IS NOT NULL;"
+```
+
+## 9. Validation Dataset
+
+The exported functional validation dataset from 30 November 2026 is available in:
+
+validation/validation_data.csv
+
+This dataset is provided separately from the live local database.
+
+## 10. Stop the System
+
+Stop the frontend by pressing Ctrl+C in its terminal.
+
+From the backend directory:
+
+```bash
+docker compose stop
+```
+
+Do not use docker compose down -v unless permanent deletion of the local database volume is intended.
+
+## 11. Security and Limitations
+
+Do not commit .env or .env.local files.
+
+Use unique local passwords and authentication secrets.
+
+The system is an academic research prototype and has not been certified for operational winter maintenance decisions.
+
+Review dependency security warnings before any production deployment.

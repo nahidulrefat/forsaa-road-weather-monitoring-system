@@ -1,36 +1,119 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Road Weather Monitoring System — Frontend
 
-## Getting Started
+## Overview
 
-First, run the development server:
+The frontend provides an interactive road weather monitoring dashboard for winter maintenance decision support in the Forssa region.
+
+It presents current road weather observations, treatment recommendations and historical weather trends through a unified web interface.
+
+## Technology Stack
+
+- Next.js 16.1.6
+- React
+- TypeScript
+- Tailwind CSS
+- Recharts
+- JWT-based authentication
+
+## Dashboard Features
+
+- Live road weather station monitoring.
+- Road and air temperature visualization.
+- Road condition and residual salt information.
+- Treatment recommendation summaries.
+- Priority alerts.
+- Weather forecast summaries.
+- Historical temperature trends.
+- Historical treatment recommendation analysis.
+- English and Finnish language options.
+- Role-based demo authentication.
+
+## Project Structure
+
+| Directory or File | Responsibility |
+|---|---|
+| app/ | Application pages and routes |
+| components/ | Dashboard and interface components |
+| lib/ | API integration and authentication utilities |
+| types/ | TypeScript type definitions |
+| public/ | Static application assets |
+| middleware.ts | Route protection |
+| package.json | Project dependencies and scripts |
+| .env.example | Environment configuration template |
+
+## Local Installation
+
+Ensure that the backend API is running before starting the frontend.
+
+Install the project dependencies:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm ci
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Create a local environment configuration:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+cp .env.example .env.local
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Configure the following environment variables:
 
-## Learn More
+```env
+NEXT_PUBLIC_API_URL=http://localhost:8000/api
+NEXT_PUBLIC_WS_URL=ws://localhost:8000
+JWT_SECRET=
+DEMO_ADMIN_PASSWORD=
+DEMO_OPERATOR_PASSWORD=
+DEMO_VIEWER_PASSWORD=
+```
 
-To learn more about Next.js, take a look at the following resources:
+Generate a unique JWT secret and configure the required local demo passwords.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+To generate a random secret:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+```
 
-## Deploy on Vercel
+## Running the Dashboard
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm run dev -- --hostname 127.0.0.1
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Open the application:
+
+http://127.0.0.1:3000/login
+
+## Demo Authentication
+
+The following local demonstration accounts are available:
+
+| Role | Email |
+|---|---|
+| Administrator | admin@example.invalid |
+| Operator | operator@example.invalid |
+| Viewer | viewer@example.invalid |
+
+Passwords are configured locally in the .env.local file.
+
+## Functional Validation
+
+The dashboard was functionally tested on 30 November 2026.
+
+The test included successful authentication, live road weather visualization and historical data visualization.
+
+## Security
+
+Do not publish passwords, JWT secrets or private environment configuration files.
+
+Variables prefixed with NEXT_PUBLIC_ are exposed to the browser and must not contain confidential credentials.
+
+The application is intended for academic demonstration and requires further security review before production deployment.
+
+## Academic Context
+
+Bachelor's Thesis in Information and Communication Technology
+
+Häme University of Applied Sciences (HAMK), Finland.

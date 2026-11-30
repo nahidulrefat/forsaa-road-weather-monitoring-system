@@ -1,233 +1,123 @@
-# Road Weather Monitoring System
+# Road Weather Monitoring System — Backend
 
-A Road Weather Monitoring System for Extending Road Infrastructure Lifespan and Minimizing Environmental Impact Through Optimized Winter Maintenance Using Digitraffic Open Data.
+## Overview
 
-## Project Overview
+The backend provides data collection, weather analysis, database storage and rule-based treatment recommendations for winter road maintenance in the Forssa region, Finland.
 
-This system integrates real-time road weather data from Fintraffic's Digitraffic API and weather forecasts from the Finnish Meteorological Institute (FMI) to provide intelligent treatment recommendations for winter road maintenance. The goal is to reduce salt usage while maintaining road safety, thereby protecting both infrastructure and the environment.
+The system is developed as an applied research prototype for a bachelor's thesis at Häme University of Applied Sciences (HAMK).
 
-**Thesis Project** - Häme University of Applied Sciences  
-**Author**: Refat  
-**Partner**: City of Forssa  
-**Data Sources**: Fintraffic Digitraffic, Finnish Meteorological Institute (FMI)
+## Technology Stack
 
-## Features
+- Python 3.11
+- FastAPI
+- PostgreSQL 15
+- PostGIS
+- Docker and Docker Compose
+- Digitraffic Road Weather API
+- Finnish Meteorological Institute (FMI) Open Data
 
-- **Real-time Data Ingestion**: Automatic collection of road weather data from Digitraffic API
-- **Weather Forecasting**: 24-hour forecasts from FMI Open Data integration
-- **Treatment Decision Algorithm**: Multi-factor analysis for optimal salt application timing
-- **Risk Assessment**: Identifies upcoming frost, ice, and snow risk periods
-- **Web Dashboard**: Real-time monitoring interface with maps and charts
-- **REST API**: Full API for integration with external systems
-- **Database Storage**: PostgreSQL with PostGIS for historical analysis
+## Core Functionality
 
-## Architecture
+- Discovery of active road weather stations within 50 km of Forssa.
+- Periodic collection of observations from the 15 closest stations.
+- Weather data collection at five-minute intervals.
+- Integration of 24-hour weather forecasts.
+- Rule-based winter maintenance recommendations.
+- Persistent storage of weather observations and recommendations.
+- Historical data access through the backend API.
+- Traceability between newly stored recommendations and their associated weather readings.
 
-```
-┌─────────────────────────────────────────────────────────────────┐
-│                        Web Dashboard                             │
-│                    (HTML/JS/Tailwind/Leaflet)                   │
-└─────────────────────────────────────────────────────────────────┘
-                                │
-                                ▼
-┌─────────────────────────────────────────────────────────────────┐
-│                         Nginx Proxy                              │
-│                    (Static files + API proxy)                    │
-└─────────────────────────────────────────────────────────────────┘
-                                │
-                                ▼
-┌─────────────────────────────────────────────────────────────────┐
-│                        FastAPI Backend                           │
-│              (REST API + Business Logic)                         │
-└─────────────────────────────────────────────────────────────────┘
-         │                      │                      │
-         ▼                      ▼                      ▼
-┌─────────────┐      ┌─────────────────┐      ┌─────────────┐
-│ Digitraffic │      │   PostgreSQL    │      │     FMI     │
-│     API     │      │   + PostGIS     │      │   Open Data │
-└─────────────┘      └─────────────────┘      └─────────────┘
-```
+## Source Code Structure
 
-## Project Structure
+| File | Responsibility |
+|---|---|
+| src/api.py | FastAPI application and API endpoints |
+| src/config.py | System configuration and thresholds |
+| src/collector.py | Periodic data collection and recommendation generation |
+| src/database.py | Database operations |
+| src/digitraffic_client.py | Digitraffic API integration |
+| src/fmi_client.py | FMI forecast integration |
+| src/treatment_algorithm.py | Rule-based treatment decision engine |
+| database/schema.sql | Database schema |
+| docker-compose.yml | Container orchestration |
+| Dockerfile | Backend container configuration |
+| requirements.txt | Python dependencies |
 
-```
-road-weather-system/
-├── src/
-│   ├── config.py              # Configuration and thresholds
-│   ├── digitraffic_client.py  # Digitraffic API client
-│   ├── fmi_client.py          # FMI weather forecast client
-│   ├── treatment_algorithm.py # Decision engine
-│   ├── database.py            # Database models and operations
-│   ├── api.py                 # FastAPI backend
-│   └── collector.py           # Background data collector
-├── dashboard/
-│   └── index.html             # Web dashboard
-├── database/
-│   └── schema.sql             # PostgreSQL schema
-├── tests/
-├── docs/
-├── demo.py                    # Standalone demo script
-├── docker-compose.yml         # Full stack deployment
-├── Dockerfile                 # Container build
-├── nginx.conf                 # Nginx configuration
-├── requirements.txt           # Python dependencies
-├── .env.example               # Environment template
-└── README.md
-```
+## Treatment Decision Engine
 
-## Quick Start
+The decision engine evaluates available environmental observations, including road surface temperature, dew point, friction, residual salt, precipitation and road conditions.
 
-### Option 1: Docker (Recommended for Production)
+The recommendation categories are:
+
+- NONE
+- MONITOR
+- PREVENTIVE
+- STANDARD
+- URGENT
+- CRITICAL
+
+An URGENT recommendation does not necessarily indicate a sub-zero road surface temperature. The algorithm can also assign this category when the evaluated road surface temperature is equal to or below the dew point.
+
+This rule indicates potential condensation-related risk and does not independently confirm the presence of ice.
+
+## Local Installation
+
+From the backend directory, create a local environment configuration:
 
 ```bash
-# Navigate to project directory
-cd road-weather-system
-
-# Create environment file
 cp .env.example .env
-# Edit .env with your database password
-
-# Start all services
-docker-compose up -d
-
-# View logs
-docker-compose logs -f
-
-# Access dashboard at http://localhost
-# Access API at http://localhost:8000
 ```
 
-### Option 2: Local Development
+Configure the database credentials before starting the services.
 
 ```bash
-# Create virtual environment
-python3 -m venv venv
-source venv/bin/activate  # Linux/Mac
-# or: venv\Scripts\activate  # Windows
-
-# Install dependencies
-pip install -r requirements.txt
-
-# Run demo (no database required)
-python demo.py
-
-# Or start API server
-cd src
-uvicorn api:app --reload --host 0.0.0.0 --port 8000
-
-# Open dashboard/index.html in browser
-# Update API_BASE in index.html if needed
+docker compose up --build -d db api collector
 ```
 
-### Option 3: Standalone Demo
+Check the service status:
 
 ```bash
-# Just run the demo to see the system in action
-python demo.py
+docker compose ps
 ```
 
-## API Endpoints
+Inspect the collector logs:
 
-| Endpoint | Method | Description |
-|----------|--------|-------------|
-| `/health` | GET | Health check |
-| `/api/stations` | GET | List nearby stations |
-| `/api/stations/{id}` | GET | Station details |
-| `/api/weather/current` | GET | Current weather readings |
-| `/api/recommendations` | GET | Treatment recommendations |
-| `/api/forecast` | GET | Weather forecast |
-| `/api/forecast/risks` | GET | Upcoming risk periods |
-| `/api/dashboard/summary` | GET | Dashboard summary data |
-| `/api/map/stations` | GET | Map marker data |
-| `/api/export/current` | GET | Export current data (JSON) |
-
-## Treatment Decision Algorithm
-
-The algorithm evaluates 7 factors to generate treatment recommendations:
-
-1. **Road Surface Temperature**: Risk increases below 3°C, critical at 0°C
-2. **Dew Point Analysis**: Frost risk when road temp within 2°C of dew point
-3. **Friction Coefficient**: Critical below 0.30, warning below 0.45
-4. **Salt Residual**: Checks existing protection (target >5 g/m²)
-5. **Station Warnings**: Responds to ice and frost warnings
-6. **Road Condition Status**: Monitors for frost, ice, wet conditions
-7. **Precipitation**: Adjusts treatment for rain/snow
-
-### Urgency Levels
-
-| Level | Name | Description |
-|-------|------|-------------|
-| 0 | NONE | No treatment needed |
-| 1 | MONITOR | Continue monitoring |
-| 2 | PREVENTIVE | Preventive treatment recommended |
-| 3 | STANDARD | Standard treatment needed |
-| 4 | URGENT | Immediate treatment required |
-| 5 | CRITICAL | Emergency response needed |
-
-## Key Sensors Monitored
-
-| Sensor | Finnish Name | Description | Unit |
-|--------|--------------|-------------|------|
-| ILMA | Air temp | Air temperature | °C |
-| TIE_1 | Road temp | Road surface temperature | °C |
-| KASTEPISTE | Dew point | Dew point temperature | °C |
-| KITKA | Friction | Friction coefficient | μ |
-| KELI | Road condition | Road condition code | - |
-| SUOLAN_MÄÄRÄ | Salt amount | Salt on road surface | g/m² |
-| VAROITUS | Warning | Warning status | - |
-
-## Circular Economy Alignment
-
-This project supports circular economy principles by:
-
-- **Eliminating waste**: Optimizing salt usage to prevent over-application
-- **Circulating materials**: Extending road infrastructure lifespan
-- **Regenerating nature**: Reducing environmental salt contamination
-
-## Configuration
-
-Edit `.env` or `src/config.py` to customize:
-
-```python
-# Location
-FORSSA_LAT = 60.8143
-FORSSA_LON = 23.6208
-STATION_SEARCH_RADIUS_KM = 50
-
-# Treatment thresholds
-ROAD_TEMP_CRITICAL = 0.0      # °C
-FRICTION_CRITICAL = 0.30      # coefficient
-SALT_MIN_EFFECTIVE = 5.0      # g/m²
-
-# Data collection
-POLLING_INTERVAL_SECONDS = 300  # 5 minutes
+```bash
+docker compose logs --tail=40 collector
 ```
 
-## API References
+## API Access
 
-- **Digitraffic Road Weather**: https://www.digitraffic.fi/en/road-traffic/
-- **FMI Open Data**: https://en.ilmatieteenlaitos.fi/open-data
+- Health check: http://localhost:8000/health
+- Interactive API documentation: http://localhost:8000/docs
 
-## Development Roadmap
+## Functional Validation
 
-- [x] Digitraffic API integration
-- [x] Treatment decision algorithm
-- [x] FMI forecast integration
-- [x] REST API backend
-- [x] Web dashboard
-- [x] Database schema
-- [x] Docker deployment
-- [ ] Historical trend analysis
-- [ ] Route-based treatment planning
-- [ ] Mobile app for maintenance crews
-- [ ] Integration with city maintenance systems
+Functional testing was conducted on 30 November 2026 using live road weather observations.
 
-## License
+The testing demonstrated data collection, database storage, recommendation generation and linkage between weather observations and treatment recommendations.
 
-Academic project - Häme University of Applied Sciences
+The exported validation dataset is available at:
 
-## Author
+[Validation dataset](../validation/validation_data.csv)
 
-**Refat**  
-Bachelor's Thesis in Information and Communication Technology  
-Häme University of Applied Sciences
+## Data Sources
+
+- Digitraffic: https://www.digitraffic.fi/en/road-traffic/
+- Finnish Meteorological Institute: https://en.ilmatieteenlaitos.fi/open-data
+
+## Limitations
+
+The system is a research prototype intended to support maintenance decision-making. Recommendations are not a substitute for professional road condition assessment.
+
+Functional testing does not establish operational safety, prediction accuracy or actual reductions in salt consumption.
+
+## Security
+
+Local environment files and authentication credentials must not be committed to the repository.
+
+## Academic Context
+
+Bachelor's Thesis in Information and Communication Technology
+
+Häme University of Applied Sciences (HAMK), Finland.
